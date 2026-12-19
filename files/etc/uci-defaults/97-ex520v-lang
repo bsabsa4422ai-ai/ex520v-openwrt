@@ -1,4 +1,6 @@
 #!/bin/sh
+# Keep the language chosen before a sysupgrade.
+[ "$(uci -q get luci.main.lang)" = "auto" ] || exit 0
 uci set luci.main.lang=tr
 uci commit luci
 exit 0
